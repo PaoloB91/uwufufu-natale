@@ -161,8 +161,9 @@ td.vin{color:var(--oro);font-weight:700}
 .sel-testa{text-align:center}
 .sel-sopra{font-weight:800;font-style:italic;letter-spacing:.2em;color:var(--tenue);font-size:12px}
 .sel-testa h2{font-size:clamp(20px,6vw,30px);line-height:1.1;margin-top:4px}
-.palco{--h:min(50vh,470px);position:relative;height:var(--h);width:calc(var(--h) * 2 / 3);max-width:100%;perspective:900px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-@supports (height:1dvh){.palco{--h:min(50dvh,470px)}}
+.sel{--h:min(58vh,540px,(100vw - 32px) * 1.5);--w:calc(var(--h) * 2 / 3)}
+@supports (height:1dvh){.sel{--h:min(58dvh,540px,(100vw - 32px) * 1.5)}}
+.palco{position:relative;height:var(--h);width:var(--w);perspective:900px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .carta{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
 .carta-dentro{position:absolute;inset:0;transform-style:preserve-3d}
 .carta-dentro.entra{animation:pgEntra .5s cubic-bezier(.2,.9,.3,1.15)}
@@ -172,7 +173,9 @@ td.vin{color:var(--oro);font-weight:700}
 .carta-fondo{position:absolute;inset:0;border:6px solid var(--rosso);border-radius:14px;overflow:hidden;background:#111;
   box-shadow:0 0 28px rgba(211,33,17,.6),0 28px 50px rgba(0,0,0,.65);transition:box-shadow .3s}
 .carta.b .carta-fondo{border-color:var(--blu);box-shadow:0 0 28px rgba(59,108,230,.65),0 28px 50px rgba(0,0,0,.65)}
-.carta-fondo img,.carta-fondo .vuota{position:absolute;left:-5%;top:-4%;width:110%;height:108%;object-fit:cover;
+/* La testa (cappelli compresi) resta sempre intera: immagine agganciata in alto con un margine
+   più ampio dello spostamento della parallasse; l'eccedenza si taglia sotto, tra gambe e piedi. */
+.carta-fondo img,.carta-fondo .vuota{position:absolute;left:-5%;top:2%;width:110%;height:110%;object-fit:cover;object-position:50% 0;
   transform:translate(var(--px,0px),var(--py,0px));transition:filter .3s}
 .carta-fondo .vuota{display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:110px;color:rgba(255,255,255,.16);
   background:radial-gradient(circle at 25% 30%,#3a1010,transparent 60%),radial-gradient(circle at 75% 70%,#10204a,transparent 60%),#141414}
@@ -197,23 +200,35 @@ td.vin{color:var(--oro);font-weight:700}
 @keyframes pgScelto{0%{transform:scale(1)}30%{transform:scale(1.16) translateZ(40px)}100%{transform:scale(1.07) translateZ(20px)}}
 @keyframes pgFlash{0%{opacity:1;transform:translateX(-120%)}100%{opacity:1;transform:translateX(120%)}}
 @keyframes pgTimbro{from{opacity:0;transform:translate(-50%,-50%) translateZ(90px) rotate(-12deg) scale(2.6)}to{opacity:1;transform:translate(-50%,-50%) translateZ(90px) rotate(-12deg) scale(1)}}
-.ritratti{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
-.ritratto{position:relative;border:3px solid var(--rosso);border-radius:10px;overflow:hidden;background:#151515;transition:transform .2s,box-shadow .2s,opacity .2s}
-.ritratto::before{content:"";display:block;padding-top:100%}
-.ritratto.b{border-color:var(--blu)}
-.ritratto img,.ritratto .iniz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ritratto .iniz{display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:20px;color:#bbb;background:#1d1d1d}
-.ritratto.attivo{transform:translateY(-3px) scale(1.08);box-shadow:0 0 0 2px #fff,0 0 16px rgba(211,33,17,.9);z-index:1}
-.ritratto.b.attivo{box-shadow:0 0 0 2px #fff,0 0 16px rgba(59,108,230,.9)}
-.ritratto.preso img,.ritratto.preso .iniz{filter:grayscale(1) brightness(.4)}
-.ritratto .tag{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-weight:800;font-style:italic;text-transform:uppercase;text-align:center;
-  background:rgba(0,0,0,.75);padding:2px 0;display:none}
-.ritratto.preso .tag,.ritratto.mio .tag{display:block}
-.ritratto.mio .tag{background:var(--oro);color:#2a1d00}
+.scena{position:relative;display:flex;align-items:center;justify-content:center;width:100%}
+.freccia-pg{position:absolute;top:50%;z-index:5;width:46px;height:64px;margin-top:-32px;display:flex;align-items:center;justify-content:center;
+  background:rgba(15,15,15,.82);border:3px solid var(--rosso);border-radius:8px;transform:skewX(-10deg);box-shadow:0 0 16px rgba(211,33,17,.6);
+  transition:transform .12s,box-shadow .2s}
+.freccia-pg.dx{border-color:var(--blu);box-shadow:0 0 16px rgba(59,108,230,.65)}
+.freccia-pg svg{width:22px;height:22px;transform:skewX(10deg);fill:#fff}
+.freccia-pg.sx{left:0;animation:spingiSx 1.6s ease-in-out infinite}
+.freccia-pg.dx{right:0;animation:spingiDx 1.6s ease-in-out infinite}
+.freccia-pg:active{transform:skewX(-10deg) scale(.88)}
+@keyframes spingiSx{50%{translate:-4px 0}}
+@keyframes spingiDx{50%{translate:4px 0}}
+@media (min-width:480px){.freccia-pg.sx{left:calc(50% - var(--w) / 2 - 62px)}.freccia-pg.dx{right:calc(50% - var(--w) / 2 - 62px)}}
+.carta-dentro.da-dx{animation:pgDaDx .34s cubic-bezier(.2,.8,.3,1)}
+.carta-dentro.da-sx{animation:pgDaSx .34s cubic-bezier(.2,.8,.3,1)}
+@keyframes pgDaDx{from{transform:translateX(70%) rotateY(-45deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgDaSx{from{transform:translateX(-70%) rotateY(45deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.conta-pg{display:flex;flex-direction:column;align-items:center;gap:7px}
+.conta-pg .num-pg{font-weight:800;font-style:italic;font-size:15px;color:#cfcfcf;letter-spacing:.06em}
+.conta-pg .num-pg b{color:#fff;font-size:19px}
+.pallini{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.pallini i{width:9px;height:9px;border-radius:50%;background:#444;transition:transform .2s,background .2s}
+.pallini i.preso{background:#2a2a2a;box-shadow:inset 0 0 0 1px #555}
+.pallini i.mio{background:var(--oro)}
+.pallini i.ora{background:var(--rosso);transform:scale(1.45)}
+.pallini i.ora.b{background:var(--blu)}
 .sel .btn{width:100%}
 .sel-sotto{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center}
 .link{font-size:14px;color:var(--tenue);text-decoration:underline;min-height:36px}
-.sel.bloccata .ritratti,.sel.bloccata .sel-sotto{opacity:.25;pointer-events:none}
+.sel.bloccata .freccia-pg,.sel.bloccata .conta-pg,.sel.bloccata .sel-sotto{opacity:.25;pointer-events:none}
 
 /* Il personaggio come identità: faccine e schede in sala d'attesa */
 .av{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;
@@ -401,9 +416,12 @@ function disegnaSelezione() {
   if (!PGI.has(pgVisto)) pgVisto = mio || (ROSTER.find(p => !PRESI.has(p.id)) || ROSTER[0])?.id;
   $app.innerHTML = `<div class="sel" id="sel">
     <div class="sel-testa"><div class="sel-sopra">UWUFUFU DI NATALE</div><h2>Scegli il tuo personaggio</h2></div>
-    <div class="palco" id="palco"><div class="carta" id="carta"></div></div>
-    <div class="ritratti">${ROSTER.map(p => `<button class="ritratto ${p.lato}" data-pg="${p.id}" aria-label="${esc(p.nome)}">
-      ${imgPg(p, true) ? `<img src="${imgPg(p, true)}" alt="">` : `<span class="iniz">${iniziali(p.nome)}</span>`}<span class="tag"></span></button>`).join('')}</div>
+    <div class="scena">
+      <button class="freccia-pg sx" id="pgPrima" aria-label="Personaggio precedente"><svg viewBox="0 0 24 24"><path d="M16 3 5 12l11 9z"/></svg></button>
+      <div class="palco" id="palco"><div class="carta" id="carta"></div></div>
+      <button class="freccia-pg dx" id="pgDopo" aria-label="Personaggio successivo"><svg viewBox="0 0 24 24"><path d="m8 3 11 9-11 9z"/></svg></button>
+    </div>
+    <div class="conta-pg"><div class="num-pg" id="numPg"></div><div class="pallini">${ROSTER.map(p => `<i data-pg="${p.id}" class="${p.lato}"></i>`).join('')}</div></div>
     <button class="btn rosso" id="scegli"></button>
     <p class="errore" id="selErr"></p>
     <div class="sel-sotto">
@@ -412,7 +430,8 @@ function disegnaSelezione() {
     </div></div>`;
   // Le immagini grandi si scaricano subito, così il cambio di scheda è immediato.
   ROSTER.forEach(p => { if (p.v) { const i = new Image(); i.src = imgPg(p); } });
-  $app.querySelectorAll('.ritratto').forEach(b => b.onclick = () => { if (pgVisto !== b.dataset.pg) { pgVisto = b.dataset.pg; mostraPg(true); } });
+  document.getElementById('pgPrima').onclick = () => scorri(-1);
+  document.getElementById('pgDopo').onclick = () => scorri(1);
   document.getElementById('scegli').onclick = () => conferma(pgVisto);
   const an = document.getElementById('annulla'); if (an) an.onclick = () => { cambiando = false; aggiorna(); };
   const os = document.getElementById('ospite'); if (os) os.onclick = () => schermataNome();
@@ -421,11 +440,25 @@ function disegnaSelezione() {
   avviaTilt();
 }
 
+// Frecce, swipe e tasti scorrono il roster a giro, uno alla volta.
+function scorri(dir) {
+  const sel = document.getElementById('sel');
+  if (!sel || sel.classList.contains('bloccata') || !ROSTER.length) return;
+  const i = ROSTER.findIndex(p => p.id === pgVisto);
+  pgVisto = ROSTER[(i + dir + ROSTER.length) % ROSTER.length].id;
+  mostraPg(dir > 0 ? 'da-dx' : 'da-sx');
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('sel') || e.target.closest?.('input')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); scorri(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); scorri(1); }
+});
+
 function mostraPg(anima) {
   const p = PGI.get(pgVisto), carta = document.getElementById('carta');
   if (!p || !carta) return;
   carta.className = `carta ${p.lato}`;
-  carta.innerHTML = `<div class="carta-dentro ${anima ? 'entra' : ''}">
+  carta.innerHTML = `<div class="carta-dentro ${anima || ''}">
     <div class="carta-alone"></div>
     <div class="carta-fondo">${imgPg(p) ? `<img src="${imgPg(p)}" alt="">` : `<div class="vuota">${iniziali(p.nome)}</div>`}
       <div class="carta-luce"></div><div class="carta-flash"></div></div>
@@ -439,13 +472,14 @@ function aggiornaSelezione() {
   const sel = document.getElementById('sel');
   if (!sel || Date.now() < selezioneFinoA) return;
   const io = G.get(UID);
-  sel.querySelectorAll('.ritratto').forEach(b => {
+  sel.querySelectorAll('.pallini i').forEach(b => {
     const chi = PRESI.get(b.dataset.pg);
-    b.classList.toggle('attivo', b.dataset.pg === pgVisto);
+    b.classList.toggle('ora', b.dataset.pg === pgVisto);
     b.classList.toggle('preso', !!chi && chi !== UID);
     b.classList.toggle('mio', chi === UID);
-    b.querySelector('.tag').textContent = chi === UID ? 'Tu' : chi ? 'Preso' : '';
   });
+  const n = ROSTER.findIndex(x => x.id === pgVisto) + 1;
+  document.getElementById('numPg').innerHTML = `<b>${n}</b> / ${ROSTER.length}`;
   const p = PGI.get(pgVisto), chi = PRESI.get(pgVisto);
   const preso = !!chi && chi !== UID;
   const carta = document.getElementById('carta');
@@ -508,9 +542,18 @@ function avviaTilt() {
     t.ty = ((e.clientX - r.left) / r.width - .5) * 34;
     t.tocco = performance.now();
   };
-  palco.addEventListener('pointerdown', e => { punta(e); try { palco.setPointerCapture(e.pointerId); } catch (x) {} });
+  // Swipe: un trascinamento orizzontale deciso cambia personaggio; uno piccolo resta tilt.
+  let inizio = null;
+  palco.addEventListener('pointerdown', e => { inizio = { x: e.clientX, y: e.clientY }; punta(e); try { palco.setPointerCapture(e.pointerId); } catch (x) {} });
   palco.addEventListener('pointermove', punta);
-  palco.addEventListener('pointerup', () => { t.tocco = performance.now() - 900; });
+  palco.addEventListener('pointerup', e => {
+    t.tocco = performance.now() - 900;
+    if (!inizio) return;
+    const dx = e.clientX - inizio.x, dy = e.clientY - inizio.y;
+    inizio = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) scorri(dx < 0 ? 1 : -1);
+  });
+  palco.addEventListener('pointercancel', () => { inizio = null; });
   palco.addEventListener('pointerleave', () => { t.tocco = performance.now() - 900; });
   if (tiltAttivo) return;
   tiltAttivo = true;

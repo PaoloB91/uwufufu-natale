@@ -49,5 +49,10 @@ window.UWU_PERSONAGGI = [
   "id": "jean-marie",
   "nome": "Jean Marie",
   "v": "552ea21a"
+ },
+ {
+  "id": "dor-becker",
+  "nome": "Dor Becker",
+  "v": "4acadf86"
  }
 ];
