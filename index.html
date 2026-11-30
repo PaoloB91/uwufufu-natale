@@ -252,6 +252,23 @@ td.vin{color:var(--oro);font-weight:700}
 .votanti .av.no{opacity:.35;filter:grayscale(1)}
 .votanti .av.si::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(47,168,79,.9);border-radius:50%}
 .chip .av{margin-left:-4px}
+/* Fine torneo: personaggi da toccare e scheda dei voti di ognuno */
+.membro.tocca{cursor:pointer;transition:transform .15s}
+.membro.tocca:active{transform:scale(.94)}
+@media (hover:hover){.membro.tocca:hover{transform:translateY(-3px)}}
+.eroe{position:relative;width:min(230px,62vw);margin:0 auto 8px;border:6px solid var(--rosso);border-radius:14px;overflow:hidden;background:#111;
+  box-shadow:0 0 28px rgba(211,33,17,.55);animation:entra .5s cubic-bezier(.2,.9,.3,1.2)}
+.eroe::before{content:"";display:block;padding-top:132%}
+.eroe.b{border-color:var(--blu);box-shadow:0 0 28px rgba(59,108,230,.6)}
+.eroe img,.eroe .vuota{position:absolute;left:0;top:2%;width:100%;height:115%;object-fit:cover;object-position:50% 0}
+.eroe .vuota{display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:80px;color:rgba(255,255,255,.16);background:#141414;top:0;height:100%}
+.eroe.b .banda{background:var(--blu-banda)}
+.voto-riga{background:var(--pannello);border:1px solid var(--bordo);border-left:6px solid var(--rosso);border-radius:12px;padding:11px 14px;text-align:left}
+.voto-riga.b{border-left-color:var(--blu)}
+.voto-riga.nessuno{border-left-color:#444}
+.voto-riga .scelto{font-weight:800;font-style:italic;text-transform:uppercase;font-size:16px}
+.voto-riga .contro{font-size:13px;color:var(--tenue);margin-top:2px}
+.fuori{font-size:11px;font-style:normal;background:#333;color:#bbb;border-radius:999px;padding:2px 8px;vertical-align:middle}
 canvas#coriandoli{position:fixed;inset:0;pointer-events:none;z-index:20}
 .nascosto{display:none!important}
 </style>
@@ -888,16 +905,55 @@ async function disegnaFine() {
   const r = R.get(P.vincitore);
   if (vista === 'voti') return disegnaVoti();
   if (vista.startsWith('scontro:')) return disegnaDettaglio(vista.slice(8));
+  if (vista.startsWith('gioc:')) return disegnaGiocatore(vista.slice(5));
+  // Sotto al vincitore ricompaiono i personaggi: toccandone uno si vede cosa ha votato.
+  const gioc = [...G.values()].sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
   $app.innerHTML = testata('Vincitore') + `<div class="centro">
     <h2 style="color:var(--oro)">Si va qui per la cena di Natale</h2>
     <div class="trofeo">${foto(r)}<div class="banda"><span>${esc(r?.nome || '?')}</span>${r?.citta ? `<small>${esc(r.citta)}</small>` : ''}</div></div>
-    <button class="btn grigio" id="vediVoti">Vedi i voti di tutti</button></div>`;
-  document.getElementById('vediVoti').onclick = async () => {
-    vista = 'voti';
+    <div class="pannello" style="max-width:640px">
+      <h2 style="font-size:20px;margin-bottom:4px">Chi ha votato cosa</h2>
+      <p class="tenue" style="margin-bottom:14px">Tocca un personaggio per vedere i suoi voti</p>
+      <div class="squadra">${gioc.map(g => { const p = PGI.get(g.pg), src = imgPg(p, true); return `<button class="membro tocca ${p?.lato || ''} ${g.id === UID ? 'io' : ''}" data-gioc="${g.id}">
+        <div class="faccia-pg">${src ? `<img src="${src}" alt="">` : `<span class="iniz">${iniziali(g.nome)}</span>`}</div>
+        <div class="membro-nome">${esc(g.nome)}</div></button>`; }).join('')}</div>
+    </div>
+    <button class="btn grigio" id="vediVoti">Vedi scontro per scontro</button></div>`;
+  const caricaVoti = async () => {
     if (!VOTI_FINALI) { const q = await getDocs(col('voti')); VOTI_FINALI = []; q.forEach(d => VOTI_FINALI.push(d.data())); }
-    aggiorna();
   };
+  document.getElementById('vediVoti').onclick = async () => { await caricaVoti(); vaiA('voti'); };
+  $app.querySelectorAll('[data-gioc]').forEach(b => b.onclick = async () => { await caricaVoti(); vaiA('gioc:' + b.dataset.gioc); });
   sparaCoriandoli(220);
+}
+
+// Scheda di un giocatore a torneo finito: il suo personaggio e, scontro per scontro, cosa ha votato.
+function disegnaGiocatore(uid) {
+  const g = G.get(uid);
+  if (!g || !VOTI_FINALI) return vaiA('tabellone');
+  const p = PGI.get(g.pg), lato = p?.lato || 'a';
+  const scontri = [...S.values()].filter(s => s.vincitore).sort((a, b) => a.turno - b.turno || a.n - b.n);
+  let html = '', turno = null;
+  for (const s of scontri) {
+    const miei = VOTI_FINALI.filter(v => v.sid === s.id && v.uid === uid).sort((a, b) => a.t - b.t);
+    if (s.turno !== turno) { turno = s.turno; html += `<div class="gruppo">${esc(nomeTurno(P.turni[turno]))}</div>`; }
+    if (!miei.length) {
+      html += `<div class="voto-riga nessuno"><div class="contro">${nomeR(s.a)} contro ${nomeR(s.b)}</div><div class="tenue">Non ha votato</div></div>`;
+      continue;
+    }
+    const finale = miei[miei.length - 1].scelta, altro = finale === 'a' ? 'b' : 'a';
+    const cambiato = miei.length > 1 && miei[0].scelta !== finale;
+    html += `<div class="voto-riga ${finale}">
+      <div class="scelto">${nomeR(s[finale])}${s.vincitore === finale ? ' <span class="coppa">passa</span>' : ' <span class="fuori">eliminato</span>'}</div>
+      <div class="contro">contro ${nomeR(s[altro])}${miei.length > 1 ? (cambiato ? ' · al rivoto ha cambiato idea' : ' · confermato al rivoto') : ''}</div></div>`;
+  }
+  const src = imgPg(p);
+  $app.innerHTML = testata('I voti di ' + esc(g.nome)) + `<div class="elenco-voti">
+    <div class="eroe ${lato}">${src ? `<img src="${src}" alt="">` : `<div class="vuota">${iniziali(g.nome)}</div>`}
+      <div class="banda"><span>${esc(g.nome)}</span></div></div>
+    ${html || '<p class="tenue" style="text-align:center">Nessuno scontro giocato</p>'}
+    <button class="btn grigio" id="indietro" style="width:100%;margin-top:18px">‹ Torna ai personaggi</button></div>`;
+  document.getElementById('indietro').onclick = () => vaiA('tabellone');
 }
 
 // Elenco degli scontri, pensato per il telefono: si tocca uno scontro e si vede chi ha votato cosa.
