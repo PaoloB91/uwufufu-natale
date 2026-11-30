@@ -608,6 +608,8 @@ function ascolta() {
 
 function aggiorna(tick) {
   if (!P) { if (!tick) erroreFatale('Partita non trovata.'); return; }
+  // Torneo azzerato o ripartito: i voti finali tenuti in memoria sono della partita prima.
+  if (P.stato !== 'finito' && (VOTI_FINALI || vista !== 'tabellone')) { VOTI_FINALI = null; vista = 'tabellone'; }
   if (sonoRegia) regiaControlla();
   disegna(tick);
 }
