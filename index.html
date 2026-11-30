@@ -156,6 +156,87 @@ td.vin{color:var(--oro);font-weight:700}
 .lato-conto{font-size:13px;color:var(--tenue);margin:2px 0 8px}
 .lato-chi{display:flex;flex-wrap:wrap;gap:6px}
 .coppa{font-size:11px;font-style:normal;background:var(--oro);color:#2a1d00;border-radius:999px;padding:2px 8px;vertical-align:middle}
+/* Scelta del personaggio (character select) */
+.sel{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:520px;margin:0 auto;padding:4px 0 10px}
+.sel-testa{text-align:center}
+.sel-sopra{font-weight:800;font-style:italic;letter-spacing:.2em;color:var(--tenue);font-size:12px}
+.sel-testa h2{font-size:clamp(20px,6vw,30px);line-height:1.1;margin-top:4px}
+.palco{--h:min(50vh,470px);position:relative;height:var(--h);width:calc(var(--h) * 2 / 3);max-width:100%;perspective:900px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+@supports (height:1dvh){.palco{--h:min(50dvh,470px)}}
+.carta{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.carta-dentro{position:absolute;inset:0;transform-style:preserve-3d}
+.carta-dentro.entra{animation:pgEntra .5s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes pgEntra{from{transform:rotateY(-40deg) scale(.82);opacity:0}to{transform:none;opacity:1}}
+.carta-alone{position:absolute;inset:6% -8%;transform:translateZ(-70px);filter:blur(28px);opacity:.85;
+  background:radial-gradient(ellipse at 15% 55%,rgba(211,33,17,.95),transparent 60%),radial-gradient(ellipse at 85% 45%,rgba(59,108,230,.95),transparent 60%)}
+.carta-fondo{position:absolute;inset:0;border:6px solid var(--rosso);border-radius:14px;overflow:hidden;background:#111;
+  box-shadow:0 0 28px rgba(211,33,17,.6),0 28px 50px rgba(0,0,0,.65);transition:box-shadow .3s}
+.carta.b .carta-fondo{border-color:var(--blu);box-shadow:0 0 28px rgba(59,108,230,.65),0 28px 50px rgba(0,0,0,.65)}
+.carta-fondo img,.carta-fondo .vuota{position:absolute;left:-5%;top:-4%;width:110%;height:108%;object-fit:cover;
+  transform:translate(var(--px,0px),var(--py,0px));transition:filter .3s}
+.carta-fondo .vuota{display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:110px;color:rgba(255,255,255,.16);
+  background:radial-gradient(circle at 25% 30%,#3a1010,transparent 60%),radial-gradient(circle at 75% 70%,#10204a,transparent 60%),#141414}
+.carta-luce{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.26),transparent 55%)}
+.carta-flash{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.85) 48%,transparent 66%);transform:translateX(-120%)}
+.carta-banda{position:absolute;left:5%;right:5%;bottom:5%;transform:translateZ(55px) skewX(-12deg);background:var(--rosso-banda);padding:8px 10px;border-radius:3px;
+  box-shadow:0 10px 20px rgba(0,0,0,.45)}
+.carta.b .carta-banda{background:var(--blu-banda)}
+.carta-banda span{display:block;transform:skewX(12deg);font-weight:800;font-style:italic;text-transform:uppercase;text-align:center;
+  font-size:clamp(20px,6.2vw,30px);line-height:1.1;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.carta-timbro{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) translateZ(90px) rotate(-12deg);white-space:nowrap;
+  font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(24px,7vw,34px);padding:6px 14px;border:4px solid #fff;border-radius:8px;
+  background:rgba(10,10,10,.72);color:#fff;opacity:0;pointer-events:none}
+.carta.presa .carta-fondo img{filter:grayscale(1) brightness(.45)}
+.carta.presa .carta-timbro{opacity:1}
+.carta.scelta .carta-dentro{animation:pgScelto 1s cubic-bezier(.2,.9,.3,1.2) forwards}
+.carta.scelta .carta-fondo{border-color:#fff;box-shadow:0 0 0 3px var(--rosso),0 0 40px 10px rgba(211,33,17,.85),0 0 80px 24px rgba(59,108,230,.7)}
+.carta.scelta .carta-flash{animation:pgFlash .7s ease-out .1s}
+.carta.scelta .carta-timbro{opacity:1;color:var(--oro);border-color:var(--oro);animation:pgTimbro .45s cubic-bezier(.2,.9,.3,1.4) .25s both}
+@keyframes pgScelto{0%{transform:scale(1)}30%{transform:scale(1.16) translateZ(40px)}100%{transform:scale(1.07) translateZ(20px)}}
+@keyframes pgFlash{0%{opacity:1;transform:translateX(-120%)}100%{opacity:1;transform:translateX(120%)}}
+@keyframes pgTimbro{from{opacity:0;transform:translate(-50%,-50%) translateZ(90px) rotate(-12deg) scale(2.6)}to{opacity:1;transform:translate(-50%,-50%) translateZ(90px) rotate(-12deg) scale(1)}}
+.ritratti{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+.ritratto{position:relative;border:3px solid var(--rosso);border-radius:10px;overflow:hidden;background:#151515;transition:transform .2s,box-shadow .2s,opacity .2s}
+.ritratto::before{content:"";display:block;padding-top:100%}
+.ritratto.b{border-color:var(--blu)}
+.ritratto img,.ritratto .iniz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ritratto .iniz{display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:20px;color:#bbb;background:#1d1d1d}
+.ritratto.attivo{transform:translateY(-3px) scale(1.08);box-shadow:0 0 0 2px #fff,0 0 16px rgba(211,33,17,.9);z-index:1}
+.ritratto.b.attivo{box-shadow:0 0 0 2px #fff,0 0 16px rgba(59,108,230,.9)}
+.ritratto.preso img,.ritratto.preso .iniz{filter:grayscale(1) brightness(.4)}
+.ritratto .tag{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-weight:800;font-style:italic;text-transform:uppercase;text-align:center;
+  background:rgba(0,0,0,.75);padding:2px 0;display:none}
+.ritratto.preso .tag,.ritratto.mio .tag{display:block}
+.ritratto.mio .tag{background:var(--oro);color:#2a1d00}
+.sel .btn{width:100%}
+.sel-sotto{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center}
+.link{font-size:14px;color:var(--tenue);text-decoration:underline;min-height:36px}
+.sel.bloccata .ritratti,.sel.bloccata .sel-sotto{opacity:.25;pointer-events:none}
+
+/* Il personaggio come identità: faccine e schede in sala d'attesa */
+.av{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--rosso);background:#222;vertical-align:middle;font-size:11px;font-weight:800;font-style:italic;color:#ccc}
+.av.b{border-color:var(--blu)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chi .av{width:30px;height:30px;margin-right:6px}
+.squadra{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px;width:100%}
+.membro{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.membro .faccia-pg{position:relative;width:100%;border:3px solid var(--rosso);border-radius:12px;overflow:hidden;background:#1a1a1a;box-shadow:0 0 14px rgba(211,33,17,.35)}
+.membro .faccia-pg::before{content:"";display:block;padding-top:100%}
+.membro.b .faccia-pg{border-color:var(--blu);box-shadow:0 0 14px rgba(59,108,230,.4)}
+.membro .faccia-pg img,.membro .faccia-pg .iniz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.membro .faccia-pg .iniz{display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;font-size:30px;color:#888}
+.membro.io .faccia-pg{outline:3px solid #fff;outline-offset:2px}
+.membro.via{opacity:.35;filter:grayscale(1)}
+.membro-nome{font-weight:800;font-style:italic;text-transform:uppercase;font-size:12px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.membro button{font-size:12px;color:var(--tenue);text-decoration:underline;min-height:28px}
+.votanti{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:560px}
+.votanti .av{width:34px;height:34px;transition:opacity .3s,filter .3s}
+.votanti .av.no{opacity:.35;filter:grayscale(1)}
+.votanti .av.si::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(47,168,79,.9);border-radius:50%}
+.chip .av{margin-left:-4px}
 canvas#coriandoli{position:fixed;inset:0;pointer-events:none;z-index:20}
 .nascosto{display:none!important}
 </style>
@@ -165,12 +246,13 @@ canvas#coriandoli{position:fixed;inset:0;pointer-events:none;z-index:20}
 <div class="app" id="app"><div class="centro"><div class="tenue">Caricamento...</div></div></div>
 
 <script src="config.js"></script>
+<script src="personaggi/roster.js"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { initializeAuth, browserLocalPersistence, inMemoryPersistence, signInAnonymously, onAuthStateChanged }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, memoryLocalCache, doc, collection, onSnapshot, setDoc, getDoc, getDocs, query, where, writeBatch,
-  updateDoc, runTransaction, serverTimestamp }
+  updateDoc, runTransaction, serverTimestamp, deleteField }
   from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 // ---------- parametri del link ----------
@@ -207,6 +289,21 @@ let VOTI_FINALI = null;          // tutti i voti, solo a torneo finito
 let vista = 'tabellone';         // a torneo finito: tabellone | voti
 let ultimaChiave = '';
 let occupato = false;
+const PRESI = new Map();         // personaggio -> uid di chi lo tiene
+let cambiando = false;           // in sala d'attesa il giocatore ha chiesto di cambiare personaggio
+let selezioneFinoA = 0;          // finché dura l'animazione "selezionato" non si cambia schermata
+
+// Personaggi: l'elenco lo genera app/genera-personaggi.py da app/personaggi.json.
+const ROSTER = (window.UWU_PERSONAGGI || []).map((p, i) => ({ ...p, lato: i % 2 ? 'b' : 'a' }));
+const PGI = new Map(ROSTER.map(p => [p.id, p]));
+const imgPg = (p, volto) => p?.v ? `personaggi/${p.id}${volto ? '-volto' : ''}.webp?v=${p.v}` : '';
+const iniziali = n => esc(String(n || '?').split(/\s+/).map(x => x[0] || '').join('').slice(0, 2).toUpperCase());
+// Faccina del giocatore: il volto del suo personaggio, o le iniziali se non ne ha uno.
+function av(g, classi = '') {
+  const p = PGI.get(g?.pg);
+  const src = imgPg(p, true);
+  return `<span class="av ${p?.lato || ''} ${classi}" title="${esc(g?.nome || '')}">${src ? `<img src="${src}" alt="">` : iniziali(g?.nome)}</span>`;
+}
 
 const $app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -239,8 +336,9 @@ async function entra() {
     try { await setDoc(base('regia', UID), { codice: CODICE_REGIA, quando: serverTimestamp() }); } catch (e) { /* già regia o codice errato */ }
     try { sonoRegia = (await getDoc(base('regia', UID))).exists(); } catch (e) { sonoRegia = false; }
   }
-  if (!sonoGiocatore && !sonoRegia) return schermataNome();
-  if (!sonoGiocatore && sonoRegia && !sessionStorageGet('solo-schermo')) return schermataNome();
+  ascoltaPresi();
+  if (!sonoGiocatore && !sonoRegia) return disegnaSelezione();
+  if (!sonoGiocatore && sonoRegia && !sessionStorageGet('solo-schermo')) return disegnaSelezione();
   ascolta();
 }
 
@@ -252,6 +350,7 @@ function erroreFatale(msg) {
     <div class="errore">${esc(msg)}</div></div>`;
 }
 
+// Ripiego per chi non è tra i personaggi: entra col nome, senza faccina.
 function schermataNome(errore) {
   ultimaChiave = 'nome';
   $app.innerHTML = `<div class="centro">
@@ -261,19 +360,177 @@ function schermataNome(errore) {
       <input class="campo" id="nome" maxlength="24" autocomplete="nickname" placeholder="Il tuo nome" required>
       <button class="btn" style="width:100%">Entra</button>
       ${errore ? `<p class="errore" style="margin-top:12px">${esc(errore)}</p>` : ''}
-      ${sonoRegia ? `<button type="button" class="btn grigio" id="soloSchermo" style="width:100%;margin-top:12px">Questo è solo lo schermo, non vota</button>` : ''}
+      <button type="button" class="link" id="aiPg" style="margin-top:10px">Torna ai personaggi</button>
     </form></div>`;
   document.getElementById('fNome').onsubmit = async ev => {
     ev.preventDefault();
     const nome = document.getElementById('nome').value.trim().slice(0, 24);
     if (!nome) return;
     try {
-      await setDoc(base('giocatori', UID), { nome, codice: CODICE, assente: false, entrato: serverTimestamp() });
-      sonoGiocatore = true; ascolta();
+      if (sonoGiocatore) await updateDoc(base('giocatori', UID), { nome, ospite: true, scegli: false });
+      else await setDoc(base('giocatori', UID), { nome, codice: CODICE, assente: false, entrato: serverTimestamp(), ospite: true });
+      sonoGiocatore = true; ultimaChiave = ''; ascolta(); aggiorna();
     } catch (e) { schermataNome(sonoRegia ? 'Per votare apri il link con il codice partita.' : 'Link non valido: chiedi quello giusto nel gruppo.'); }
   };
-  const ss = document.getElementById('soloSchermo');
-  if (ss) ss.onclick = () => { sessionStorageSet('solo-schermo', '1'); ascolta(); };
+  document.getElementById('aiPg').onclick = () => { ultimaChiave = ''; disegnaSelezione(); };
+}
+
+// ---------- scelta del personaggio ----------
+let ascoltandoPresi = false;
+function ascoltaPresi() {
+  if (ascoltandoPresi) return; ascoltandoPresi = true;
+  onSnapshot(col('personaggi'), q => {
+    PRESI.clear(); q.forEach(d => PRESI.set(d.id, d.data().uid));
+    aggiornaSelezione();
+  }, e => console.error(e));
+}
+
+function devoScegliere() {
+  if (!sonoGiocatore) return false;
+  const io = G.get(UID);
+  if (!io) return false;
+  if (cambiando && P?.stato === 'attesa') return true;
+  return !!io.scegli || (!io.pg && !io.ospite);
+}
+
+let pgVisto = null;              // personaggio mostrato in grande
+function disegnaSelezione() {
+  if (!chiave('selezione|' + (cambiando ? 'cambio' : ''))) { aggiornaSelezione(); return; }
+  const io = G.get(UID);
+  const mio = io?.pg && PRESI.get(io.pg) === UID ? io.pg : null;
+  if (!PGI.has(pgVisto)) pgVisto = mio || (ROSTER.find(p => !PRESI.has(p.id)) || ROSTER[0])?.id;
+  $app.innerHTML = `<div class="sel" id="sel">
+    <div class="sel-testa"><div class="sel-sopra">UWUFUFU DI NATALE</div><h2>Scegli il tuo personaggio</h2></div>
+    <div class="palco" id="palco"><div class="carta" id="carta"></div></div>
+    <div class="ritratti">${ROSTER.map(p => `<button class="ritratto ${p.lato}" data-pg="${p.id}" aria-label="${esc(p.nome)}">
+      ${imgPg(p, true) ? `<img src="${imgPg(p, true)}" alt="">` : `<span class="iniz">${iniziali(p.nome)}</span>`}<span class="tag"></span></button>`).join('')}</div>
+    <button class="btn rosso" id="scegli"></button>
+    <p class="errore" id="selErr"></p>
+    <div class="sel-sotto">
+      ${cambiando ? '<button class="link" id="annulla">Tieni quello che avevi</button>' : '<button class="link" id="ospite">Non sono nessuno di questi</button>'}
+      ${sonoRegia && !sonoGiocatore ? '<button class="link" id="soloSchermo">Questo è solo lo schermo, non vota</button>' : ''}
+    </div></div>`;
+  // Le immagini grandi si scaricano subito, così il cambio di scheda è immediato.
+  ROSTER.forEach(p => { if (p.v) { const i = new Image(); i.src = imgPg(p); } });
+  $app.querySelectorAll('.ritratto').forEach(b => b.onclick = () => { if (pgVisto !== b.dataset.pg) { pgVisto = b.dataset.pg; mostraPg(true); } });
+  document.getElementById('scegli').onclick = () => conferma(pgVisto);
+  const an = document.getElementById('annulla'); if (an) an.onclick = () => { cambiando = false; aggiorna(); };
+  const os = document.getElementById('ospite'); if (os) os.onclick = () => schermataNome();
+  const ss = document.getElementById('soloSchermo'); if (ss) ss.onclick = () => { sessionStorageSet('solo-schermo', '1'); ultimaChiave = ''; ascolta(); };
+  mostraPg(false);
+  avviaTilt();
+}
+
+function mostraPg(anima) {
+  const p = PGI.get(pgVisto), carta = document.getElementById('carta');
+  if (!p || !carta) return;
+  carta.className = `carta ${p.lato}`;
+  carta.innerHTML = `<div class="carta-dentro ${anima ? 'entra' : ''}">
+    <div class="carta-alone"></div>
+    <div class="carta-fondo">${imgPg(p) ? `<img src="${imgPg(p)}" alt="">` : `<div class="vuota">${iniziali(p.nome)}</div>`}
+      <div class="carta-luce"></div><div class="carta-flash"></div></div>
+    <div class="carta-banda"><span>${esc(p.nome)}</span></div>
+    <div class="carta-timbro">Preso</div></div>`;
+  aggiornaSelezione();
+}
+
+// Stato "preso / tuo" di schede e pulsante: si aggiorna sul posto, senza ridisegnare (le animazioni restano).
+function aggiornaSelezione() {
+  const sel = document.getElementById('sel');
+  if (!sel || Date.now() < selezioneFinoA) return;
+  const io = G.get(UID);
+  sel.querySelectorAll('.ritratto').forEach(b => {
+    const chi = PRESI.get(b.dataset.pg);
+    b.classList.toggle('attivo', b.dataset.pg === pgVisto);
+    b.classList.toggle('preso', !!chi && chi !== UID);
+    b.classList.toggle('mio', chi === UID);
+    b.querySelector('.tag').textContent = chi === UID ? 'Tu' : chi ? 'Preso' : '';
+  });
+  const p = PGI.get(pgVisto), chi = PRESI.get(pgVisto);
+  const preso = !!chi && chi !== UID;
+  const carta = document.getElementById('carta');
+  if (carta && !carta.classList.contains('scelta')) carta.classList.toggle('presa', preso);
+  const bs = document.getElementById('scegli');
+  bs.disabled = preso;
+  bs.textContent = preso ? `${p?.nome} è già preso` : (chi === UID && io?.pg === pgVisto && !io?.scegli) ? `Resto ${p?.nome}` : `Gioca come ${p?.nome || '?'}`;
+}
+
+async function conferma(pgId) {
+  const p = PGI.get(pgId);
+  if (!p) return;
+  const sel = document.getElementById('sel'), err = document.getElementById('selErr');
+  const io = G.get(UID);
+  if (sonoGiocatore && io?.pg === pgId && PRESI.get(pgId) === UID && !io.scegli) { cambiando = false; return aggiorna(); }
+  document.getElementById('scegli').disabled = true;
+  err.textContent = '';
+  const vecchio = sonoGiocatore && io?.pg && io.pg !== pgId ? io.pg : null;
+  try {
+    await runTransaction(db, async tr => {
+      const lucchetto = await tr.get(base('personaggi', pgId));
+      if (lucchetto.exists() && lucchetto.data().uid !== UID) throw new Error('preso');
+      const v = vecchio ? await tr.get(base('personaggi', vecchio)) : null;
+      if (!lucchetto.exists()) tr.set(base('personaggi', pgId), { uid: UID, quando: serverTimestamp() });
+      if (sonoGiocatore) tr.update(base('giocatori', UID), { nome: p.nome, pg: pgId, scegli: false, ospite: false });
+      else tr.set(base('giocatori', UID), { nome: p.nome, codice: CODICE, assente: false, entrato: serverTimestamp(), pg: pgId });
+      if (v?.exists() && v.data().uid === UID) tr.delete(v.ref);
+    });
+  } catch (e) {
+    console.error(e);
+    err.textContent = e.message === 'preso' ? `${p.nome} l'ha appena preso qualcun altro.`
+      : sonoRegia && !sonoGiocatore ? 'Per votare apri il link con il codice partita.' : 'Non è andata: controlla il link o riprova.';
+    aggiornaSelezione();
+    return;
+  }
+  // Selezionato: scheda che si ingrandisce col bagliore, lampo e timbro, poi si entra.
+  selezioneFinoA = Date.now() + 1500;
+  sel.classList.add('bloccata');
+  const carta = document.getElementById('carta');
+  carta.classList.remove('presa');
+  carta.classList.add('scelta');
+  carta.querySelector('.carta-timbro').textContent = 'Selezionato!';
+  try { navigator.vibrate?.([40, 60, 90]); } catch (e) {}
+  setTimeout(() => sparaCoriandoli(70), 300);
+  sonoGiocatore = true;
+  setTimeout(() => { selezioneFinoA = 0; cambiando = false; ultimaChiave = ''; ascolta(); aggiorna(); }, 1500);
+}
+
+// Tilt 3D: segue il dito (o il mouse), il giroscopio dove il telefono lo dà senza chiedere permessi,
+// e da fermo la scheda ondeggia piano. Immagine e banda si spostano a velocità diverse: parallasse.
+let tiltAttivo = false;
+const t = { x: 0, y: 0, tx: 0, ty: 0, tocco: 0, giro: null };
+window.addEventListener('deviceorientation', e => { if (e.gamma != null && e.beta != null) t.giro = { g: e.gamma, b: e.beta }; });
+function avviaTilt() {
+  const palco = document.getElementById('palco');
+  if (!palco) return;
+  const punta = e => {
+    const r = palco.getBoundingClientRect();
+    t.tx = ((e.clientY - r.top) / r.height - .5) * -26;
+    t.ty = ((e.clientX - r.left) / r.width - .5) * 34;
+    t.tocco = performance.now();
+  };
+  palco.addEventListener('pointerdown', e => { punta(e); try { palco.setPointerCapture(e.pointerId); } catch (x) {} });
+  palco.addEventListener('pointermove', punta);
+  palco.addEventListener('pointerup', () => { t.tocco = performance.now() - 900; });
+  palco.addEventListener('pointerleave', () => { t.tocco = performance.now() - 900; });
+  if (tiltAttivo) return;
+  tiltAttivo = true;
+  const passoTilt = ora => {
+    const carta = document.getElementById('carta');
+    if (!carta) { tiltAttivo = false; return; }
+    if (ora - t.tocco > 1200) {
+      if (t.giro) { t.ty = Math.max(-1, Math.min(1, t.giro.g / 30)) * 18; t.tx = Math.max(-1, Math.min(1, (t.giro.b - 50) / 30)) * -12; }
+      else { t.ty = Math.sin(ora / 1700) * 11; t.tx = Math.sin(ora / 2300) * 4; }
+    }
+    t.x += (t.tx - t.x) * .1; t.y += (t.ty - t.y) * .1;
+    carta.style.setProperty('--rx', t.x.toFixed(2) + 'deg');
+    carta.style.setProperty('--ry', t.y.toFixed(2) + 'deg');
+    carta.style.setProperty('--px', (-t.y * .45).toFixed(1) + 'px');
+    carta.style.setProperty('--py', (t.x * .45).toFixed(1) + 'px');
+    carta.style.setProperty('--mx', (50 + t.y * 2.2).toFixed(0) + '%');
+    carta.style.setProperty('--my', (30 - t.x * 2.2).toFixed(0) + '%');
+    requestAnimationFrame(passoTilt);
+  };
+  requestAnimationFrame(passoTilt);
 }
 
 // ---------- ascolto del database ----------
@@ -417,7 +674,7 @@ function testata(pillola) {
   return `<div class="testata">
     <div class="titolo">UWUFUFU DI NATALE</div>
     ${pillola ? `<div class="pillola">${pillola}</div>` : ''}
-    <div class="chi">${io ? esc(io.nome) : (sonoRegia ? 'schermo' : '')}${sonoRegia ? '<br><span class="regia">REGIA</span>' : ''}</div>
+    <div class="chi">${io ? av(io) + esc(io.nome) : (sonoRegia ? 'schermo' : '')}${sonoRegia ? '<br><span class="regia">REGIA</span>' : ''}</div>
   </div>`;
 }
 
@@ -431,6 +688,8 @@ function scheda(r, lato, classi = '') {
 }
 
 function disegna(tick) {
+  if (Date.now() < selezioneFinoA) return;
+  if (devoScegliere()) return disegnaSelezione();
   if (P.stato === 'attesa') return disegnaAttesa(tick);
   if (P.stato === 'finito') return disegnaFine(tick);
   if (P.fase === 'annuncio' || !P.scontroId) return disegnaAnnuncio(tick);
@@ -444,13 +703,18 @@ function disegnaAttesa() {
   const rist = [...R.values()].sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
   const ok = ristoranteOk();
   const dubbi = rist.filter(r => r.stato === 'da-verificare');
-  const k = 'attesa|' + JSON.stringify([gioc.map(g => [g.id, g.nome, g.assente]), rist.map(r => [r.id, r.stato, r.nome, !!r.foto])]);
+  const k = 'attesa|' + JSON.stringify([gioc.map(g => [g.id, g.nome, g.assente, g.pg]), rist.map(r => [r.id, r.stato, r.nome, !!r.foto])]);
   if (!chiave(k)) return;
+  const io = G.get(UID);
   $app.innerHTML = testata('Sala d\'attesa') + `<div class="centro" style="justify-content:flex-start">
     <div class="pannello">
-      <div style="font-weight:700;margin-bottom:10px">Collegati: ${presenti().length}</div>
-      <div class="elenco">${gioc.map(g => `<span class="chip ${g.assente ? 'via' : ''}">${esc(g.nome)}${g.id === UID ? ' (tu)' : ''}
-        ${sonoRegia ? `<button data-assente="${g.id}">${g.assente ? 'rimetti' : 'togli'}</button>` : ''}</span>`).join('') || '<span class="tenue">Ancora nessuno</span>'}</div>
+      <div style="font-weight:700;margin-bottom:12px">Collegati: ${presenti().length}</div>
+      <div class="squadra">${gioc.map(g => { const p = PGI.get(g.pg), src = imgPg(p, true); return `<div class="membro ${p?.lato || ''} ${g.assente ? 'via' : ''} ${g.id === UID ? 'io' : ''}">
+        <div class="faccia-pg">${src ? `<img src="${src}" alt="">` : `<span class="iniz">${iniziali(g.nome)}</span>`}</div>
+        <div class="membro-nome">${esc(g.nome)}${g.id === UID ? '<br><span class="tenue" style="font-size:11px">(tu)</span>' : ''}</div>
+        ${sonoRegia ? `<div><button data-assente="${g.id}">${g.assente ? 'rimetti' : 'togli'}</button>${g.pg ? ` <button data-libera="${g.id}">libera</button>` : ''}</div>` : ''}
+      </div>`; }).join('') || '<span class="tenue">Ancora nessuno</span>'}</div>
+      ${io && sonoGiocatore ? `<button class="link" id="cambiaPg" style="margin-top:12px">${io.pg ? 'Cambia personaggio' : 'Scegli un personaggio'}</button>` : ''}
     </div>
     <div style="width:100%">
       <div class="annuncio"><div class="num">${ok.length}</div></div>
@@ -464,6 +728,17 @@ function disegnaAttesa() {
   $app.querySelectorAll('[data-assente]').forEach(b => b.onclick = () => {
     const g = G.get(b.dataset.assente); updateDoc(base('giocatori', g.id), { assente: !g.assente });
   });
+  // La regia libera un personaggio preso per sbaglio: quel giocatore torna alla scelta.
+  $app.querySelectorAll('[data-libera]').forEach(b => b.onclick = async () => {
+    const g = G.get(b.dataset.libera);
+    if (!g?.pg || !confirm(`Liberare ${g.nome}? Chi lo aveva sceglierà di nuovo.`)) return;
+    const batch = writeBatch(db);
+    if (PRESI.get(g.pg) === g.id) batch.delete(base('personaggi', g.pg));
+    batch.update(base('giocatori', g.id), { pg: deleteField(), scegli: true });
+    try { await batch.commit(); } catch (e) { console.error(e); }
+  });
+  const bc = document.getElementById('cambiaPg');
+  if (bc) bc.onclick = () => { cambiando = true; pgVisto = G.get(UID)?.pg || null; aggiorna(); };
   const bi = document.getElementById('inizia'); if (bi) bi.onclick = () => { bi.disabled = true; inizia(); };
 }
 
@@ -495,7 +770,7 @@ function disegnaScontro(tick) {
   let sotto = s.fase;
   if (s.fase === 'moneta') sotto = ora < s.moneta.lancio ? 'moneta-assegna' : ora < s.moneta.lancio + DURATA_LANCIO + 400 ? 'moneta-lancio' : 'moneta-esito';
   const pres = presenti();
-  const k = ['scontro', s.id, s.tentativo, sotto, mioVoto, fatti.length, pres.map(g => g.id + g.nome).join(','), s.vincitore || '', !!ra, !!rb, !!G.get(UID)].join('|');
+  const k = ['scontro', s.id, s.tentativo, sotto, mioVoto, fatti.length, pres.map(g => g.id + g.nome + g.pg).join(','), s.vincitore || '', !!ra, !!rb, !!G.get(UID)].join('|');
   if (!chiave(k)) { aggiornaDinamico(s); return; }
 
   const pill = `${esc(nomeTurno(t, true))} <span class="sep">|</span> <span><b>${s.n}</b>/${s.di}</span>`;
@@ -510,6 +785,7 @@ function disegnaScontro(tick) {
       .map(g => esc(g.nome) + (sonoRegia && g.id !== UID ? ` <button class="togli" data-assente="${g.id}" style="text-decoration:underline;font-size:12px;min-height:32px">togli</button>` : ''));
     stato = `${s.tentativo === 2 ? '<div class="grande" style="color:var(--oro)">Si rivota!</div>' : ''}
       ${puoVotare ? '<div class="grande">Tocca il tuo preferito</div>' : mioVoto ? '<div class="grande">Voto registrato</div>' : ''}
+      <div class="votanti">${pres.map(g => av(g, fatti.some(v => v.uid === g.id) ? 'si' : 'no')).join('')}</div>
       <div class="conta"><b>${fatti.length}</b> su <b>${pres.length}</b> hanno votato</div>
       ${mancano.length ? `<div class="mancano">Mancano: ${mancano.join(', ')}</div>` : ''}`;
   } else if (s.fase === 'timer') {
@@ -611,11 +887,12 @@ function disegnaVoti() {
 function disegnaDettaglio(sid) {
   const s = S.get(sid);
   if (!s) return vaiA('voti');
-  const nomeG = uid => esc(G.get(uid)?.nome || 'Uscito dal gioco');
+  const nomeG = uid => G.get(uid) ? av(G.get(uid)) + esc(G.get(uid).nome) : 'Uscito dal gioco';
   const blocco = t => {
     const voti = VOTI_FINALI.filter(v => v.sid === sid && v.t === t);
     const lato = l => {
-      const chi = voti.filter(v => v.scelta === l).map(v => nomeG(v.uid)).sort();
+      const chi = voti.filter(v => v.scelta === l).map(v => v.uid)
+        .sort((x, y) => (G.get(x)?.nome || '').localeCompare(G.get(y)?.nome || '')).map(nomeG);
       return `<div class="lato ${l}"><div class="lato-nome">${nomeR(s[l])}${s.vincitore === l && t === s.tentativo ? ' <span class="coppa">passa</span>' : ''}</div>
         <div class="lato-conto">${chi.length} ${chi.length === 1 ? 'voto' : 'voti'}</div>
         <div class="lato-chi">${chi.length ? chi.map(n => `<span class="chip">${n}</span>`).join('') : '<span class="tenue">nessuno</span>'}</div></div>`;
